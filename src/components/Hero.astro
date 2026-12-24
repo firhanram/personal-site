@@ -1,0 +1,458 @@
+---
+import {
+  ArrowRight,
+  ArrowUp,
+  Atom,
+  Box,
+  Braces,
+  CircleCheck,
+  CircleDashed,
+  CodeXml,
+  GitCommitHorizontal,
+  Globe,
+  Mic,
+  MousePointer2,
+  PenTool,
+  Plus,
+  Rocket,
+  Search,
+  Server,
+  Sparkle,
+  Triangle,
+  User,
+  Workflow,
+} from '@lucide/astro';
+
+const steps = [
+  { n: '01', name: 'Analyze', color: '#16A34A', icon: Search, detail: 'Requirements, constraints, success metric', x: 40, y: 186 },
+  { n: '02', name: 'Diagram', color: '#5B5BD6', icon: Workflow, detail: 'User flow, data model, screens', x: 56, y: 500 },
+  { n: '03', name: 'Design', color: '#DB2777', icon: PenTool, detail: 'Wireframes, tokens, type', x: 1100, y: 196 },
+  { n: '04', name: 'Code', color: '#2563EB', icon: CodeXml, detail: 'Typed, tested, reviewed', x: 1100, y: 520 },
+  { n: '05', name: 'Deploy', color: '#EA580C', icon: Rocket, detail: 'CI, Docker build, services, live', x: 340, y: 869 },
+];
+
+const tools = [
+  { icon: Atom, color: '#149ECA', rotate: -6, label: 'React' },
+  { icon: Triangle, color: '#111111', rotate: 4, label: 'Next.js' },
+  { icon: Braces, color: '#3178C6', rotate: -3, label: 'TypeScript' },
+  { icon: Sparkle, color: '#D97757', rotate: 6, label: 'AI' },
+];
+
+const cursors = [
+  { name: 'Gemini', x: 200, y: 96, bg: '#DCEBFF', fg: '#2563EB', ai: true },
+  { name: 'Codex', x: 110, y: 770, bg: '#ECECEE', fg: '#1C1C1E', ai: true },
+  { name: 'Claude', x: 1060, y: 776, bg: '#E4E3FF', fg: '#5B5BD6', ai: true },
+  { name: 'Firhan', x: 1240, y: 140, bg: '#FFD8B8', fg: '#F08A3C', ai: false },
+];
+
+const requirements = [
+  { text: 'Who is this for?', done: true },
+  { text: 'What problem does it solve?', done: true },
+  { text: 'Constraints and edge cases', done: true },
+  { text: 'How do we measure success?', done: false },
+];
+
+const pipeline = [
+  { name: 'Push', sub: 'main · 3f9c2a1', icon: GitCommitHorizontal, bg: '#F3F3F6', fg: '#1C1C1E' },
+  { name: 'CI', sub: 'GitHub Actions', icon: Workflow, bg: '#E8EEFF', fg: '#5B5BD6' },
+  { name: 'Build', sub: 'Docker image', icon: Box, bg: '#DFF7EE', fg: '#0F9F6E' },
+  { name: 'Services', sub: '4 microservices', icon: Server, bg: '#EFE7FF', fg: '#7C3AED' },
+  { name: 'Live', sub: 'production', icon: Globe, bg: '#DCFCE7', fg: '#16A34A' },
+];
+
+// Each path starts at the prompt box so the highlight travels out to the step cards.
+const connectors = [
+  'M470 743.5C411 743.5 411 338 352 338',
+  'M470 771.5C429 771.5 429 648 388 648',
+  'M970 743.5C1041 743.5 1041 351 1112 351',
+  'M970 771.5C1041 771.5 1041 652 1112 652',
+  'M720 825V929',
+];
+
+const flowDelays = ['', '[animation-delay:-0.6s]', '[animation-delay:-1.2s]', '[animation-delay:-1.8s]', '[animation-delay:-2.4s]'];
+
+const handles = [
+  [352, 338], [470, 743.5], [388, 648], [470, 771.5], [1112, 351],
+  [970, 743.5], [1112, 652], [970, 771.5], [720, 825], [720, 929],
+];
+
+const card = 'absolute rounded-xl border border-line bg-white shadow-card';
+const diagramNode = 'absolute grid h-9 place-items-center rounded-md border text-[12px] font-medium';
+const cursorPill =
+  'inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 py-1 pl-1 pr-3.5 text-[17px] font-semibold';
+const cursorAvatar = 'grid size-7 place-items-center rounded-full bg-white';
+---
+
+<section aria-labelledby="hero-title" class="dot-grid relative overflow-hidden">
+  <div class="hidden @container lg:block">
+    <div class="h-[calc(1215px*var(--scale))] [--scale:min(1,tan(atan2(100cqw,1440px)))]">
+      <div class="relative left-1/2 -ml-[720px] h-[1215px] w-[1440px] origin-top scale-(--scale)">
+        <div
+          class="pointer-events-none absolute left-[500px] top-[520px] h-[360px] w-[460px] rounded-full blur-[40px]"
+          style="background: radial-gradient(closest-side, #FFD9C2AA, #F3D4FF55 60%, transparent)"
+          aria-hidden="true"
+        >
+        </div>
+
+        <svg
+          class="pointer-events-none absolute left-0 top-0"
+          width="1440"
+          height="1100"
+          viewBox="0 0 1440 1100"
+          fill="none"
+          aria-hidden="true"
+        >
+          {connectors.map((d) => <path d={d} stroke="#5B5BD6" stroke-width="2" />)}
+          {
+            handles.map(([cx, cy]) => (
+              <rect
+                x={cx - 5}
+                y={cy - 5}
+                width="10"
+                height="10"
+                fill="#5B5BD6"
+                stroke="#fff"
+                stroke-width="1.5"
+                transform={`rotate(45 ${cx} ${cy})`}
+              />
+            ))
+          }
+        </svg>
+
+        {
+          connectors.map((d, i) => (
+            <span
+              class:list={[
+                'pointer-events-none absolute left-0 top-0 size-2.5 rounded-full bg-white opacity-0 shadow-[0_0_0_2.5px_#5B5BD6,0_0_14px_5px_#7C7BF2aa] [offset-rotate:0deg] motion-safe:animate-travel',
+                flowDelays[i],
+              ]}
+              style={`offset-path: path('${d}')`}
+              aria-hidden="true"
+            />
+          ))
+        }
+
+        <div class="absolute left-[320px] top-[170px] flex w-[800px] flex-col items-center text-center">
+          <p class="text-[15px] font-medium text-muted">Firhan Ramadhan · Front End Engineer</p>
+          <h1 id="hero-title" class="mt-3 font-display text-[88px] leading-[1.05] tracking-[-2px]">
+            Crafting web apps
+          </h1>
+          <p class="mt-6 w-[640px] text-[19px] leading-[1.5] text-muted">
+            Front end engineer with 5 years of building for the web, taking products from the first idea all the
+            way to production.
+          </p>
+          <a
+            href="#contact"
+            class="mt-9 inline-flex h-14 items-center gap-2.5 rounded-md bg-ink px-7 text-[18px] font-semibold text-white shadow-[0_2px_0_#00000040] transition hover:bg-black"
+          >
+            Let's build something together
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="absolute left-[568px] top-[612px] flex" aria-hidden="true">
+          {
+            tools.map(({ icon: Icon, color, rotate }) => (
+              <span
+                class="grid size-[76px] place-items-center rounded-2xl bg-white shadow-[0_8px_20px_#1C1C2418]"
+                style={`transform: rotate(${rotate}deg)`}
+              >
+                <Icon size={34} color={color} stroke-width={1.8} />
+              </span>
+            ))
+          }
+        </div>
+
+        <div class="absolute left-[470px] top-[690px] flex h-[135px] w-[500px] flex-col justify-between rounded-2xl border border-line bg-white px-7 pb-4 pt-6 shadow-card">
+          <p class="text-[19px] text-[#44444C]">Turn my rough idea into a shipped web app</p>
+          <div class="flex items-center justify-between text-ink" aria-hidden="true">
+            <Plus size={20} />
+            <div class="flex items-center gap-4">
+              <Mic size={18} />
+              <span class="grid size-[38px] place-items-center rounded-[10px] bg-ink text-white">
+                <ArrowUp size={18} />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <ol class="contents">
+          {
+            steps.map(({ n, name, color, icon: Icon, x, y }) => (
+              <li
+                class="absolute flex items-center gap-2.5 rounded-[10px] border border-line bg-white py-1.5 pl-1.5 pr-3.5 shadow-[0_2px_8px_#1C1C240D]"
+                style={`left:${x}px;top:${y}px`}
+              >
+                <span class="grid size-7 place-items-center rounded-lg" style={`background:${color}1A;color:${color}`}>
+                  <Icon size={16} aria-hidden="true" />
+                </span>
+                <span class="text-[15px] text-muted">{n}</span>
+                <span class="text-[17px] font-semibold">{name}</span>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class={`${card} left-[52px] top-[246px] h-[184px] w-[300px] p-5`} aria-hidden="true">
+          <div class="flex items-center justify-between">
+            <span class="text-[13px] font-semibold">Requirements</span>
+            <span class="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">3 of 4</span>
+          </div>
+          <ul class="mt-3 space-y-[11px] text-[13px] text-[#44444C]">
+            {
+              requirements.map(({ text, done }) => (
+                <li class="flex items-center gap-2.5">
+                  {done ? (
+                    <CircleCheck size={16} color="#16A34A" />
+                  ) : (
+                    <CircleDashed size={16} color="#A1A1AA" />
+                  )}
+                  {text}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class={`${card} left-[68px] top-[560px] h-[176px] w-[320px]`} aria-hidden="true">
+          <svg class="absolute inset-0" width="320" height="176" fill="none" stroke="#A1A1AA" stroke-width="1.2">
+            <defs>
+              <marker id="arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+                <path d="M1 1l6 3-6 3" fill="none" stroke="#A1A1AA" stroke-width="1.2"></path>
+              </marker>
+            </defs>
+            <path d="M96 42h24" marker-end="url(#arrowhead)"></path>
+            <path d="M208 42h56" marker-end="url(#arrowhead)"></path>
+            <path d="M286 62v18H165v34" marker-end="url(#arrowhead)"></path>
+            <path d="M208 134h16" marker-end="url(#arrowhead)"></path>
+          </svg>
+          <span class={`${diagramNode} left-[20px] top-[24px] w-[76px] border-[#F2D86B] bg-[#FFF3A8]`}>Idea</span>
+          <span class={`${diagramNode} left-[122px] top-[24px] w-[86px] border-[#C8C6FA] bg-[#E4E3FF]`}>User flow</span>
+          <span class="absolute left-[266px] top-[22px] grid size-10 place-items-center">
+            <svg class="absolute inset-0" viewBox="0 0 40 40" fill="#FFD6E5" stroke="#F4A6C2">
+              <path d="M20 1L39 20L20 39L1 20Z"></path>
+            </svg>
+            <span class="relative text-[10px] font-semibold">OK?</span>
+          </span>
+          <span class="absolute left-[236px] top-[84px] text-[10px] text-muted">yes</span>
+          <span class={`${diagramNode} left-[122px] top-[116px] w-[86px] border-[#9BE3B1] bg-[#C9F2D4]`}>Data model</span>
+          <span class={`${diagramNode} left-[226px] top-[116px] w-[76px] border-line bg-white`}>Screens</span>
+        </div>
+
+        <div class={`${card} left-[1112px] top-[256px] h-[190px] w-[296px] p-4`} aria-hidden="true">
+          <div class="h-[120px] rounded-lg border border-dashed border-[#D4D4DC] bg-soft p-3">
+            <div class="flex justify-between">
+              <span class="h-1.5 w-7 rounded-full bg-[#D4D4DC]"></span>
+              <span class="h-1.5 w-[70px] rounded-full bg-[#E4E4EA]"></span>
+            </div>
+            <span class="mt-2 block h-2.5 w-[150px] rounded-full bg-[#C8C8D0]"></span>
+            <span class="mt-2 block h-1.5 w-[110px] rounded-full bg-[#E4E4EA]"></span>
+            <div class="mt-2.5 grid grid-cols-3 gap-2">
+              <span class="h-[46px] rounded bg-[#E4E3FF]"></span>
+              <span class="h-[46px] rounded bg-[#FFD6E5]"></span>
+              <span class="h-[46px] rounded bg-[#C9F2D4]"></span>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center gap-2">
+            {['#1C1C1E', '#5B5BD6', '#F08A3C', '#16A34A'].map((c) => <span class="size-[18px] rounded-full" style={`background:${c}`} />)}
+            <span class="ml-1.5 font-display text-[24px] leading-none">Aa</span>
+            <span class="mt-1.5 whitespace-nowrap text-[11px] text-muted">Newsreader / DM Sans</span>
+          </div>
+        </div>
+
+        <div class={`${card} left-[1112px] top-[580px] h-[144px] w-[296px] px-5 py-4 font-mono text-[12px] leading-[22px]`} aria-hidden="true">
+          <p><span class="text-[#7C3AED]">export function</span> <span class="text-[#2563EB]">App</span>() {'{'}</p>
+          <p class="pl-4"><span class="text-[#7C3AED]">const</span> plan = <span class="text-[#2563EB]">useBrief</span>()</p>
+          <p class="pl-4"><span class="text-[#7C3AED]">return</span> <span class="text-[#DB2777]">&lt;Screen</span> plan={'{plan}'} <span class="text-[#DB2777]">/&gt;</span></p>
+          <p>{'}'}</p>
+          <p class="text-faint">// typed · tested · reviewed</p>
+        </div>
+
+        <div class={`${card} left-[340px] top-[929px] h-[196px] w-[760px] px-5 pt-5`} aria-hidden="true">
+          <div class="relative flex justify-between">
+            <span class="absolute left-[60px] right-[60px] top-[22px] h-0.5 bg-[#BBF7D0]"></span>
+            {
+              pipeline.map(({ name, sub, icon: Icon, bg, fg }) => (
+                <div class="relative flex w-[120px] flex-col items-center">
+                  <span class="grid size-11 place-items-center rounded-[10px] border border-white shadow-[0_0_0_6px_#fff]" style={`background:${bg};color:${fg}`}>
+                    <Icon size={18} />
+                  </span>
+                  <span class="mt-2 flex items-center gap-1 text-[13px] font-semibold">
+                    <CircleCheck size={12} color="#16A34A" />
+                    {name}
+                  </span>
+                  <span class="mt-1 text-[11px] text-muted">{sub}</span>
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-4">
+            <div class="flex gap-2 text-[12px] font-semibold">
+              <span class="flex items-center gap-1.5 rounded-full bg-[#FFEDD5] px-2.5 py-1 text-[#C2410C]">
+                <span class="size-1.5 rounded-full bg-[#EA580C]"></span>staging
+              </span>
+              <span class="flex items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[#15803D]">
+                <span class="size-1.5 rounded-full bg-[#16A34A]"></span>production
+              </span>
+            </div>
+            <span class="font-mono text-[12px] text-muted">v2.4.0 · deployed 2 min ago · 0 errors</span>
+          </div>
+        </div>
+
+        {
+          cursors.map(({ name, x, y, bg, fg, ai }) => (
+            <div
+              class="absolute transition-[translate] ease-in-out"
+              data-cursor="48"
+              style={`left:${x}px;top:${y}px`}
+              aria-hidden="true"
+            >
+              {ai ? (
+                <>
+                  <MousePointer2 size={22} color={fg} stroke-width={1.6} class="ml-2" />
+                  <span class={`${cursorPill} ml-7 mt-1`} style={`background:${bg};border-color:${fg}`}>
+                    <span class={cursorAvatar} style={`color:${fg}`}>
+                      <Sparkle size={15} />
+                    </span>
+                    {name}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span class={cursorPill} style={`background:${bg};border-color:${fg}`}>
+                    <span class={cursorAvatar} style={`color:${fg}`}>
+                      <User size={15} />
+                    </span>
+                    {name}
+                  </span>
+                  <MousePointer2 size={22} color={fg} stroke-width={1.6} class="ml-[90px] mt-1 -scale-x-100" />
+                </>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-[560px] flex-col items-center gap-5 px-5 pb-10 pt-14 text-center lg:hidden">
+    <div class="flex w-full items-center justify-between" aria-hidden="true">
+      <div class="flex -space-x-1.5">
+        {
+          cursors
+            .filter((c) => c.ai)
+            .map(({ name, bg, fg }, i) => (
+              <span
+                class="flex items-center gap-[5px] rounded-full border-[1.5px] py-[3px] pl-[3px] pr-2.5 text-[12px] font-semibold transition-[translate] ease-in-out"
+                data-cursor="6"
+                style={`background:${bg};border-color:${fg};transform:rotate(${[-3, 2, -2][i]}deg)`}
+              >
+                <span class="grid size-5 place-items-center rounded-full bg-white" style={`color:${fg}`}>
+                  <Sparkle size={11} />
+                </span>
+                {name}
+              </span>
+            ))
+        }
+      </div>
+      <span
+        class="flex rotate-3 items-center gap-1.5 rounded-full border-[1.5px] border-[#F08A3C] bg-[#FFD8B8] py-1 pl-1 pr-3 text-[14px] font-semibold transition-[translate] ease-in-out"
+        data-cursor="10"
+      >
+        <span class="grid size-6 place-items-center rounded-full bg-white text-[#F08A3C]">
+          <User size={13} />
+        </span>
+        Firhan
+      </span>
+    </div>
+
+    <p class="text-[13px] font-medium text-muted">Firhan Ramadhan · Front End Engineer</p>
+    <h1 class="font-display text-[58px] leading-[58px] tracking-[-1.5px]">Crafting<br />web apps</h1>
+    <p class="text-[16px] leading-6 text-muted">
+      Front end engineer with 5 years of building for the web, taking products from the first idea all the way to
+      production.
+    </p>
+    <a
+      href="#contact"
+      class="flex h-[52px] w-full items-center justify-center gap-2 rounded-md bg-ink text-[16px] font-semibold text-white shadow-[0_2px_0_#00000040]"
+    >
+      Let's build something together
+      <ArrowRight size={16} aria-hidden="true" />
+    </a>
+
+    <div class="flex pt-4" aria-hidden="true">
+      {
+        tools.map(({ icon: Icon, color, rotate }) => (
+          <span
+            class="grid size-14 place-items-center rounded-[13px] bg-white shadow-[0_6px_16px_#1C1C2418]"
+            style={`transform: rotate(${rotate}deg)`}
+          >
+            <Icon size={26} color={color} stroke-width={1.8} />
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="w-full rounded-2xl border border-line bg-white p-[18px] text-left shadow-card" aria-hidden="true">
+      <p class="text-[16px] leading-[23px] text-[#44444C]">Turn my rough idea into a shipped web app</p>
+      <div class="mt-4 flex items-center justify-between">
+        <Plus size={18} />
+        <div class="flex items-center gap-3.5">
+          <Mic size={16} />
+          <span class="grid size-[34px] place-items-center rounded-[9px] bg-ink text-white"><ArrowUp size={16} /></span>
+        </div>
+      </div>
+    </div>
+
+    <ol class="w-full pt-2 text-left">
+      {
+        steps.map(({ n, name, color, icon: Icon, detail }, i) => (
+          <li class="flex gap-3.5">
+            <div class="flex w-[34px] shrink-0 flex-col items-center">
+              <span class={`h-3 w-0.5 ${i === 0 ? '' : 'bg-accent'}`} />
+              <span
+                class="grid size-[34px] place-items-center rounded-[9px] border border-line bg-white"
+                style={`color:${color}`}
+              >
+                <Icon size={16} aria-hidden="true" />
+              </span>
+              <span class={`w-0.5 flex-1 ${i === steps.length - 1 ? '' : 'bg-accent'}`} />
+            </div>
+            <div class="flex-1 pb-2.5">
+              <div class="rounded-[10px] border border-line bg-white px-3.5 py-3">
+                <p class="flex items-center gap-2">
+                  <span class="text-[12px] text-muted">{n}</span>
+                  <span class="text-[15px] font-semibold">{name}</span>
+                </p>
+                <p class="mt-[3px] text-[12px] text-muted">{detail}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const cursors = document.querySelectorAll<HTMLElement>('[data-cursor]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const random = (min: number, max: number) => min + Math.random() * (max - min);
+  let visible = true;
+
+  const wander = (cursor: HTMLElement) => {
+    const range = Number(cursor.dataset.cursor);
+    const duration = random(900, 2000);
+    if (visible && !reducedMotion.matches && !document.hidden && cursor.offsetParent) {
+      cursor.style.transitionDuration = `${duration}ms`;
+      cursor.style.translate = `${random(-range, range)}px ${random(-range, range) * 0.7}px`;
+    }
+    setTimeout(() => wander(cursor), duration + random(200, 1400));
+  };
+
+  const hero = document.querySelector('#hero-title')?.closest('section');
+  if (hero) {
+    new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(hero);
+    cursors.forEach((cursor) => setTimeout(() => wander(cursor), random(0, 800)));
+  }
+</script>

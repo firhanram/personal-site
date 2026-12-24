@@ -1,0 +1,67 @@
+---
+import { FileText, Mail } from '@lucide/astro';
+import BrandIcon from './BrandIcon.astro';
+import { emailParts, links } from '../data/site';
+
+const outline =
+  'inline-flex h-12 items-center justify-center gap-2 rounded-md border border-line bg-white px-3 text-[15px] md:gap-2.5 md:px-5 font-medium transition hover:border-[#D4D4DC] hover:bg-soft md:h-14 md:text-[17px]';
+---
+
+<section id="contact" aria-labelledby="contact-title" class="relative mt-24 overflow-hidden border-t border-line lg:mt-32">
+  <div
+    class="pointer-events-none absolute left-1/2 top-10 h-[320px] w-[420px] -translate-x-1/2 rounded-full blur-[50px]"
+    style="background: radial-gradient(closest-side, #FFE2CF99, #E9E4FF66 60%, transparent)"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto flex max-w-[1120px] flex-col items-center px-5 py-20 text-center md:px-8 lg:py-[120px]">
+    <h2 id="contact-title" class="font-display text-[44px] leading-[1.05] tracking-[-1px] md:text-[68px] md:tracking-[-1.5px]">
+      Have an idea<br class="md:hidden" /> worth shipping?
+    </h2>
+    <ul class="mt-9 grid w-full max-w-[400px] grid-cols-3 gap-3 md:flex md:w-auto md:max-w-none md:flex-wrap md:justify-center">
+      <li class="col-span-3">
+        <a
+          href="#contact"
+          data-email-user={emailParts.user}
+          data-email-domain={emailParts.domain}
+          class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-md bg-ink px-6 text-[17px] font-semibold text-white transition hover:bg-black md:h-14 md:text-[18px]"
+        >
+          <Mail size={18} aria-hidden="true" />
+          Email me
+        </a>
+      </li>
+      <li>
+        <a href={links.linkedin} target="_blank" rel="noopener me" class:list={[outline, 'w-full']}>
+          <BrandIcon name="linkedin" />
+          LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href={links.github} target="_blank" rel="noopener me" class:list={[outline, 'w-full']}>
+          <BrandIcon name="github" />
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a href={links.resume} target="_blank" rel="noopener" class:list={[outline, 'w-full']}>
+          <FileText size={18} class="shrink-0" aria-hidden="true" />
+          Résumé
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-email-user]').forEach((link) => {
+    const reveal = () => {
+      const { emailUser = '', emailDomain = '' } = link.dataset;
+      link.href = `mailto:${atob(emailUser)}@${atob(emailDomain)}`;
+    };
+    link.addEventListener('pointerenter', reveal, { once: true });
+    link.addEventListener('focus', reveal, { once: true });
+    link.addEventListener('touchstart', reveal, { once: true, passive: true });
+    link.addEventListener('click', reveal);
+  });
+</script>

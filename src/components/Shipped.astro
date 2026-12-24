@@ -1,0 +1,244 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowUpRight, ChevronRight } from '@lucide/astro';
+import dealls from '../assets/shipped/dealls-screenshot.png';
+import kantorku from '../assets/shipped/kantorku-screenshot.png';
+import gydmun from '../assets/shipped/gydmun-screenshot.png';
+import deallsIcon from '../assets/shipped/dealls-favicon.png';
+import kantorkuIcon from '../assets/shipped/kantorku-favicon.png';
+import gydmunIcon from '../assets/shipped/gydmun-favicon.png';
+
+const products = [
+  {
+    id: 'dealls',
+    name: 'Dealls',
+    domain: 'dealls.com',
+    url: 'https://dealls.com/',
+    category: 'Job portal · ATS',
+    description:
+      "Indonesia's job portal for job seekers, with mentoring, an AI CV analyzer and an ATS for employers.",
+    stat: '7,000+',
+    statLabel: 'companies hiring',
+    accent: '#5B1FD6',
+    dot: '#4F46E5',
+    screenshot: dealls,
+    icon: deallsIcon,
+  },
+  {
+    id: 'kantorku',
+    name: 'KantorKu',
+    domain: 'kantorku.id',
+    url: 'https://kantorku.id/',
+    category: 'HRIS · SaaS',
+    description: 'An all-in-one HRIS from hire to retire: attendance, leave, payroll and more.',
+    stat: '5,000+',
+    statLabel: 'companies onboard',
+    accent: '#6C4CE8',
+    dot: '#6C4CE8',
+    screenshot: kantorku,
+    icon: kantorkuIcon,
+  },
+  {
+    id: 'gydmun',
+    name: 'GYDMUN',
+    domain: 'gydmun.org',
+    url: 'https://gydmun.org/',
+    category: 'Event · Conference',
+    description: 'Global Youth Diplomacy MUN, a beginner-friendly Model United Nations conference in Bali.',
+    stat: '300+',
+    statLabel: 'delegates',
+    accent: '#8E2A1E',
+    dot: '#8E2A1E',
+    screenshot: gydmun,
+    icon: gydmunIcon,
+  },
+];
+---
+
+<section id="shipped" aria-labelledby="shipped-title" class="mx-auto max-w-[1120px] px-5 pt-20 md:px-8 lg:box-content lg:px-10">
+  <div class="flex flex-col gap-3.5">
+    <p class="eyebrow">Shipped</p>
+    <h2 id="shipped-title" class="section-heading">Live products,<br />used by real people</h2>
+  </div>
+
+  <div class="group/shipped mt-8 flex flex-col gap-4 lg:mt-12 lg:flex-row lg:items-start lg:gap-8" data-shipped>
+    <div class="flex rounded-xl bg-[#F3F3F6] p-1 lg:hidden" role="tablist" aria-label="Shipped products">
+      {
+        products.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="flex flex-1 items-center justify-center gap-1.5 rounded-[9px] py-2 text-[13px] font-semibold text-muted aria-selected:bg-white aria-selected:text-ink aria-selected:shadow-[0_1px_3px_#1c1c2414]"
+            data-select={p.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`product-${p.id}`}
+          >
+            <Image src={p.icon} alt="" width={16} height={16} class="size-4 rounded" />
+            {p.name}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="order-last flex w-full flex-col gap-1.5 lg:order-none lg:w-[380px] lg:shrink-0">
+      {
+        products.map((p, i) => (
+          <article
+            id={`product-${p.id}`}
+            class="group rounded-2xl border border-transparent bg-soft data-active:border-[#d9d7fb] data-active:bg-white data-active:shadow-[0_10px_28px_#5b5bd61f] max-lg:not-data-active:hidden"
+            data-product={p.id}
+            data-active={i === 0 ? '' : undefined}
+            style={`--accent:${p.accent}`}
+          >
+            <button
+              type="button"
+              class="flex w-full items-center gap-3.5 px-[18px] py-4 text-left group-data-active:px-5 group-data-active:pb-[18px] group-data-active:pt-5 max-lg:pointer-events-none"
+              data-select={p.id}
+              aria-expanded={i === 0 ? 'true' : 'false'}
+            >
+              <span class="font-mono text-[12px] text-faint group-data-active:text-(--accent)">0{i + 1}</span>
+              <Image src={p.icon} alt="" width={88} height={88} class="size-11 rounded-xl bg-white object-contain" />
+              <span class="flex flex-1 flex-col gap-[3px]">
+                <span class="text-[18px] font-semibold text-[#44444C] group-data-active:text-ink">{p.name}</span>
+                <span class="text-[12px] text-muted">{p.category}</span>
+              </span>
+              <span class="hidden items-center gap-1.5 rounded-full bg-[#DCFCE7] px-2.5 py-1 text-[11px] font-semibold text-[#15803D] group-data-active:flex">
+                <span class="size-1.5 rounded-full bg-[#16A34A]" />
+                Live
+              </span>
+              <ChevronRight size={18} class="text-faint group-data-active:hidden" aria-hidden="true" />
+            </button>
+            <div class="hidden px-5 pb-5 group-data-active:block">
+              <p class="text-[14px] leading-[22px] text-muted">{p.description}</p>
+              <div class="mt-4 flex items-end justify-between gap-4">
+                <p class="flex flex-col gap-0.5">
+                  <span class="font-display text-[36px] leading-9 tracking-[-1px]">{p.stat}</span>
+                  <span class="text-[12px] text-muted">{p.statLabel}</span>
+                </p>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-[9px] text-[13px] font-semibold text-white transition hover:bg-black"
+                >
+                  Visit {p.domain}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+              <div class="mt-[18px] h-[3px] overflow-hidden rounded-sm bg-[#EEEEF3]" aria-hidden="true">
+                <span class="block h-full w-0 rounded-sm bg-(--accent) group-data-autoplay/shipped:group-data-active:animate-progress group-data-paused/shipped:[animation-play-state:paused]" />
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="min-w-0 flex-1 overflow-hidden rounded-[14px] border border-line bg-white shadow-float">
+      <div class="flex items-end gap-1 bg-[#EDEDF1] px-3 pt-2.5">
+        <div class="flex gap-[5px] pb-3 pl-0.5 pr-2.5" aria-hidden="true">
+          <span class="size-2.5 rounded-full bg-[#FF5F57]" />
+          <span class="size-2.5 rounded-full bg-[#FEBC2E]" />
+          <span class="size-2.5 rounded-full bg-[#28C840]" />
+        </div>
+        <div class="flex min-w-0 flex-1 gap-1" role="tablist" aria-label="Product previews">
+          {
+            products.map((p, i) => (
+              <button
+                type="button"
+                role="tab"
+                class="flex w-[150px] min-w-0 items-center gap-2 rounded-t-lg px-3 py-[9px] text-[12px] text-muted aria-selected:bg-white aria-selected:text-ink max-lg:hidden"
+                data-select={p.id}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                aria-controls={`preview-${p.id}`}
+              >
+                <span class="size-2.5 shrink-0 rounded-full" style={`background:${p.dot}`} />
+                <span class="truncate">{p.domain}</span>
+              </button>
+            ))
+          }
+          {
+            products.map((p, i) => (
+              <span
+                class="mb-2 hidden flex-1 items-center gap-2 truncate rounded-md bg-white px-3 py-1.5 text-[12px] text-muted data-active:flex lg:data-active:hidden"
+                data-product={p.id}
+                data-active={i === 0 ? '' : undefined}
+              >
+                {p.domain}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <div class="relative aspect-708/381 bg-soft">
+        {
+          products.map((p, i) => (
+            <a
+              id={`preview-${p.id}`}
+              href={p.url}
+              target="_blank"
+              rel="noopener"
+              class="invisible absolute inset-0 opacity-0 transition-[opacity,visibility] duration-350 data-active:visible data-active:opacity-100"
+              data-product={p.id}
+              data-active={i === 0 ? '' : undefined}
+              role="tabpanel"
+              tabindex="-1"
+            >
+              <Image
+                src={p.screenshot}
+                alt={`${p.name} homepage at ${p.domain}`}
+                widths={[480, 720, 1080, 1440]}
+                sizes="(min-width: 1200px) 708px, (min-width: 1024px) 60vw, 100vw"
+                class="size-full object-cover object-top"
+                loading="lazy"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-shipped]');
+
+  if (root) {
+    const ids = [...new Set([...root.querySelectorAll<HTMLElement>('[data-product]')].map((el) => el.dataset.product!))];
+    let current = ids[0];
+
+    const select = (id: string) => {
+      current = id;
+      root.querySelectorAll<HTMLElement>('[data-product]').forEach((el) => {
+        el.toggleAttribute('data-active', el.dataset.product === id);
+      });
+      root.querySelectorAll<HTMLElement>('[data-select]').forEach((el) => {
+        const on = el.dataset.select === id;
+        if (el.hasAttribute('aria-selected')) el.setAttribute('aria-selected', String(on));
+        if (el.hasAttribute('aria-expanded')) el.setAttribute('aria-expanded', String(on));
+      });
+    };
+
+    root.addEventListener('click', (event) => {
+      const trigger = (event.target as HTMLElement).closest<HTMLElement>('[data-select]');
+      if (!trigger) return;
+      select(trigger.dataset.select!);
+      root.removeAttribute('data-autoplay');
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      root.setAttribute('data-autoplay', '');
+      root.addEventListener('animationend', (event) => {
+        if (event.animationName !== 'progress' || !root.hasAttribute('data-autoplay')) return;
+        select(ids[(ids.indexOf(current) + 1) % ids.length]);
+      });
+      const pause = () => root.setAttribute('data-paused', '');
+      const resume = () => root.removeAttribute('data-paused');
+      root.addEventListener('pointerenter', pause);
+      root.addEventListener('pointerleave', resume);
+      root.addEventListener('focusin', pause);
+      root.addEventListener('focusout', resume);
+    }
+  }
+</script>

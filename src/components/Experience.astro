@@ -1,0 +1,92 @@
+---
+const axisStart = 2021 + 4 / 12;
+const axisSpan = 5.25;
+const pct = (year: number) => `${(((year - axisStart) / axisSpan) * 100).toFixed(2)}%`;
+
+const years = [2022, 2023, 2024, 2025, 2026];
+
+const jobs = [
+  {
+    role: 'Front End Engineer',
+    company: 'Dealls',
+    meta: ['All-in-One HR Platform · Job Portal, ATS & HRIS', 'Jakarta · Remote'],
+    letter: 'D',
+    tile: 'bg-[#EEF0FF] text-[#4F46E5]',
+    bar: '#5B5BD6',
+    start: 2022 + 4 / 12,
+    end: 2026 + 7 / 12,
+    dates: 'May 2022 – Aug 2026',
+    startDate: '2022-05',
+    endDate: '2026-08',
+  },
+  {
+    role: 'Front End Web Developer',
+    company: 'Cariilmu',
+    meta: ['Licensed Kartu Prakerja training partner', 'Jakarta · Remote'],
+    letter: 'C',
+    tile: 'bg-[#FFF1E8] text-[#EA580C]',
+    bar: '#F08A3C',
+    start: 2021 + 4 / 12,
+    end: 2022 + 4 / 12,
+    dates: 'May 2021 – May 2022',
+    startDate: '2021-05',
+    endDate: '2022-05',
+  },
+];
+---
+
+<section id="experience" aria-labelledby="experience-title" class="mx-auto max-w-[1120px] px-5 pt-20 md:px-8 lg:box-content lg:px-10 lg:pt-[120px]">
+  <div class="flex items-end justify-between">
+    <div class="flex flex-col gap-3.5">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-title" class="section-heading">Five years of shipping<br />to real users</h2>
+    </div>
+    <div class="relative hidden h-[18px] w-[520px] lg:block" aria-hidden="true">
+      {
+        years.map((y) => (
+          <span class="absolute -translate-x-1/2 text-[13px] text-muted" style={`left:${pct(y)}`}>
+            {y}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <ol class="mt-8 border-t border-line lg:mt-12">
+    {
+      jobs.map((job) => (
+        <li class="flex flex-col gap-5 border-b border-line py-6 lg:flex-row lg:items-center lg:justify-between lg:py-8">
+          <div class="flex items-center gap-4 lg:gap-5">
+            <span class={`grid size-12 shrink-0 place-items-center rounded-[14px] font-display text-[24px] lg:size-14 lg:text-[28px] ${job.tile}`} aria-hidden="true">
+              {job.letter}
+            </span>
+            <div class="flex flex-col gap-1.5">
+              <h3 class="text-[18px] lg:text-[22px]">
+                <span class="font-semibold">{job.role}</span>
+                <span class="ml-1.5 text-muted">at {job.company}</span>
+              </h3>
+              <p class="text-[13px] text-muted lg:text-[14px]">
+                {job.meta[0]}<span class="mx-1.5" aria-hidden="true">·</span>{job.meta[1]}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex w-full flex-col gap-2.5 lg:w-[520px]">
+            <div class="relative h-3.5 overflow-hidden rounded-[7px] bg-[#F3F3F6]" aria-hidden="true">
+              <span
+                class="absolute inset-y-0 rounded-[7px]"
+                style={`left:${pct(job.start)};width:calc(${pct(job.end)} - ${pct(job.start)});background:${job.bar}`}
+              />
+              {years.map((y) => <span class="absolute inset-y-0 w-px bg-white/50" style={`left:${pct(y)}`} />)}
+            </div>
+            <p class="text-[14px] font-medium" style={`padding-left:${pct(job.start)}`}>
+              <time datetime={job.startDate}>{job.dates.split(' – ')[0]}</time>
+              {' – '}
+              <time datetime={job.endDate}>{job.dates.split(' – ')[1]}</time>
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

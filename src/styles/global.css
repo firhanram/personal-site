@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1c1c1e;
+  --color-muted: #5e5e66;
+  --color-line: #e7e7ec;
+  --color-accent: #5b5bd6;
+  --color-soft: #fafafb;
+  --color-faint: #a1a1aa;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 10px 30px #1c1c2414;
+  --shadow-float: 0 16px 40px #1c1c2418;
+
+  --animate-travel: travel 3s ease-in-out infinite;
+  --animate-progress: progress 6s linear forwards;
+
+  @keyframes travel {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes progress {
+    to {
+      width: 100%;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(circle, #d3d3dc 1.1px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+
+@utility eyebrow {
+  @apply text-[15px] font-semibold text-accent;
+}
+
+@utility section-heading {
+  @apply font-display text-[40px] leading-[44px] tracking-[-1px] text-ink md:text-[52px] md:leading-[56px];
+  font-weight: 400;
+}

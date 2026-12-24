@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+---
+
+<footer class="mx-auto flex max-w-[1120px] flex-col items-center gap-1.5 border-t border-line px-5 py-8 text-[13px] text-muted md:flex-row md:justify-between md:px-8 md:text-[14px] lg:box-content lg:px-10">
+  <p>© <span data-year>{new Date().getFullYear()}</span> {site.name}</p>
+  <p>Designed on a canvas, built with Astro</p>
+</footer>
+
+<script is:inline>
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+</script>
