@@ -9,9 +9,9 @@ export const site = {
 };
 
 export const links = {
-  github: 'https://github.com/firhanram',
-  linkedin: 'https://www.linkedin.com/in/firhan-ramadhan-49414b198/',
-  resume: 'https://drive.google.com/file/d/11lsz5Jqde8u-ab_5-TClDUfOIAhfrO3o/view?usp=sharing',
+  github: 'https://hello.firhanram.com/git',
+  linkedin: 'https://hello.firhanram.com/linkedin',
+  resume: 'https://hello.firhanram.com/resume',
   raycast: 'https://www.raycast.com/firhan_ramadhan',
 };
 
